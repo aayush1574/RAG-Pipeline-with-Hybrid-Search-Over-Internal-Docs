@@ -2,7 +2,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "internal-docs-hybrid-rag",
 	"main": "app/worker.py",
-	"compatibility_date": "2026-10-09",
+	"compatibility_date": "2026-12-23",
 	"compatibility_flags": [
 		"python_workers"
 	],
@@ -18,7 +18,22 @@
 			"remote": true
 		}
 	],
+	"ai": {
+		"binding": "AI",
+		"remote": true
+	},
+	"vars": {
+		"AUTH_REQUIRED": "true"
+	},
 	"observability": {
-		"enabled": true
+		"enabled": true,
+		"logs": {
+			"enabled": true,
+			"head_sampling_rate": 1
+		},
+		"traces": {
+			"enabled": true,
+			"head_sampling_rate": 0.05
+		}
 	}
 }

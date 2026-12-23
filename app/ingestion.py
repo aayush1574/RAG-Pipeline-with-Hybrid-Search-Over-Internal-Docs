@@ -34,6 +34,12 @@ def extract_document(path: Path) -> list[tuple[str, int | None, str | None]]:
         return [(path.read_text(encoding="utf-8", errors="ignore"), None, None)]
     if suffix in {".html", ".htm"}:
         soup = BeautifulSoup(path.read_text(encoding="utf-8", errors="ignore"), "html.parser")
+        for node in soup(["script", "style", "noscript"]):
+            node.decompose()
+        for heading in soup.find_all(re.compile(r"^h[1-6]$", re.I)):
+            level = int(heading.name[1])
+            text = heading.get_text(" ", strip=True)
+            heading.replace_with(soup.new_string(f"\n{'#' * level} {text}\n"))
         return [(soup.get_text("\n", strip=True), None, None)]
     if suffix == ".pdf":
         from pypdf import PdfReader
@@ -41,7 +47,15 @@ def extract_document(path: Path) -> list[tuple[str, int | None, str | None]]:
     if suffix == ".docx":
         from docx import Document
         doc = Document(str(path))
-        return [("\n".join(p.text for p in doc.paragraphs), None, None)]
+        paragraphs = []
+        for paragraph in doc.paragraphs:
+            text = paragraph.text.strip()
+            if not text:
+                continue
+            style = paragraph.style.name if paragraph.style else ""
+            heading = re.fullmatch(r"Heading\s+(\d+)", style, re.I)
+            paragraphs.append(f"{'#' * min(6, int(heading.group(1)))} {text}" if heading else text)
+        return [("\n\n".join(paragraphs), None, None)]
     raise ValueError(f"Unsupported file type: {suffix}")
 
 
@@ -99,18 +113,46 @@ def ingest_paths(paths: Iterable[Path], strategy: str | None = None) -> list[Chu
     strategy = strategy or settings.chunk_strategy
     for path in paths:
         for text, page, section in extract_document(path):
-            parts = chunk_text(text, strategy, settings.chunk_size, settings.chunk_overlap)
-            for i, part in enumerate(parts):
-                result.append(Chunk(part, path.name, page, section, i))
+            chunk_index = 0
+            for section_text, section_name in _split_sections(text, section):
+                parts = chunk_text(section_text, strategy, settings.chunk_size, settings.chunk_overlap)
+                for part in parts:
+                    result.append(Chunk(part, path.name, page, section_name, chunk_index))
+                    chunk_index += 1
     return deduplicate(result)
+
+
+def _split_sections(text: str, initial_section: str | None = None) -> list[tuple[str, str | None]]:
+    """Keep heading sections together so chunk metadata stays useful for citations."""
+    parts: list[tuple[str, str | None]] = []
+    current_lines: list[str] = []
+    current_section = initial_section
+    for line in text.splitlines():
+        match = re.match(r"^\s*#{1,6}\s+(.+?)\s*#*\s*$", line)
+        if match:
+            if current_lines:
+                body = "\n".join(current_lines).strip()
+                if body:
+                    parts.append((body, current_section))
+            current_section = match.group(1).strip()
+            current_lines = [line]
+        else:
+            current_lines.append(line)
+    if current_lines:
+        body = "\n".join(current_lines).strip()
+        if body:
+            parts.append((body, current_section))
+    return parts or [(text, initial_section)]
 
 
 def deduplicate(chunks: list[Chunk]) -> list[Chunk]:
     unique: list[Chunk] = []
-    seen: set[str] = set()
+    # Keep identical passages from different source files: dropping one loses provenance.
+    seen: set[tuple[str, str, int | None, str | None]] = set()
     for chunk in chunks:
-        if chunk.key in seen:
+        key = (chunk.source, chunk.key, chunk.page, chunk.section)
+        if key in seen:
             continue
-        seen.add(chunk.key)
+        seen.add(key)
         unique.append(chunk)
     return unique

@@ -1,3 +1,60 @@
-{"question":"What documents are indexed?","expected_sources":[]}
-{"question":"What is the retention policy?","expected_sources":[]}
-{"question":"How do I request access?","expected_sources":[]}
+{"question":"Where are access requests submitted?","expected_sources":["employee_handbook.md"],"expected_keywords":["access hub"]}
+{"question":"Who approves an application access request?","expected_sources":["employee_handbook.md"],"expected_keywords":["manager approves"]}
+{"question":"Which access requests need extra approval?","expected_sources":["employee_handbook.md"],"expected_keywords":["security team approval"]}
+{"question":"How long does temporary access last?","expected_sources":["employee_handbook.md"],"expected_keywords":["30 days"]}
+{"question":"Where can I request an application role?","expected_sources":["employee_handbook.md"],"expected_keywords":["access hub"]}
+{"question":"What authentication must employees use?","expected_sources":["employee_handbook.md"],"expected_keywords":["multi-factor authentication"]}
+{"question":"Where should shared service credentials be stored?","expected_sources":["employee_handbook.md"],"expected_keywords":["password manager"]}
+{"question":"Can recovery codes be pasted into a ticket?","expected_sources":["employee_handbook.md"],"expected_keywords":["recovery codes"]}
+{"question":"What should I do about a suspected password leak?","expected_sources":["employee_handbook.md"],"expected_keywords":["security team"]}
+{"question":"What is the company rule for passwords?","expected_sources":["employee_handbook.md"],"expected_keywords":["unique password"]}
+{"question":"Where do employees submit expense reports?","expected_sources":["employee_handbook.md"],"expected_keywords":["finance portal"]}
+{"question":"How soon must an expense report be submitted?","expected_sources":["employee_handbook.md"],"expected_keywords":["30 days"]}
+{"question":"What does an expense report need?","expected_sources":["employee_handbook.md"],"expected_keywords":["itemized receipt"]}
+{"question":"Who approves an expense reimbursement?","expected_sources":["employee_handbook.md"],"expected_keywords":["manager approves"]}
+{"question":"What approval is needed for expenses over 500 dollars?","expected_sources":["employee_handbook.md"],"expected_keywords":["department lead approval"]}
+{"question":"How far in advance should planned leave be requested?","expected_sources":["employee_handbook.md"],"expected_keywords":["five business days"]}
+{"question":"Who approves planned leave?","expected_sources":["employee_handbook.md"],"expected_keywords":["manager approves"]}
+{"question":"When should sick leave be reported to a manager?","expected_sources":["employee_handbook.md"],"expected_keywords":["before the workday starts"]}
+{"question":"Where should a sick absence be recorded?","expected_sources":["employee_handbook.md"],"expected_keywords":["people portal"]}
+{"question":"Who publishes the holiday calendar and when?","expected_sources":["employee_handbook.md"],"expected_keywords":["people operations"]}
+{"question":"Where should a suspected security incident be reported?","expected_sources":["employee_handbook.md"],"expected_keywords":["security@example.test"]}
+{"question":"What details should an incident report include?","expected_sources":["employee_handbook.md"],"expected_keywords":["affected system"]}
+{"question":"Should I restart a device during a security incident?","expected_sources":["employee_handbook.md"],"expected_keywords":["do not delete logs"]}
+{"question":"Who assigns severity to a security incident?","expected_sources":["employee_handbook.md"],"expected_keywords":["security assigns severity"]}
+{"question":"How quickly should a suspected incident be reported?","expected_sources":["employee_handbook.md"],"expected_keywords":["immediately"]}
+{"question":"How long are customer support records retained?","expected_sources":["employee_handbook.md"],"expected_keywords":["24 months"]}
+{"question":"How long must financial records be kept?","expected_sources":["employee_handbook.md"],"expected_keywords":["seven years"]}
+{"question":"What is the retention period for security incident records?","expected_sources":["employee_handbook.md"],"expected_keywords":["five years"]}
+{"question":"What happens to deletion during a legal hold?","expected_sources":["employee_handbook.md"],"expected_keywords":["suspend normal deletion"]}
+{"question":"Can company records be copied to personal storage?","expected_sources":["employee_handbook.md"],"expected_keywords":["personal storage"]}
+{"question":"How are production deployments started?","expected_sources":["engineering_runbook.md"],"expected_keywords":["release pipeline"]}
+{"question":"What must pass before a production release?","expected_sources":["engineering_runbook.md"],"expected_keywords":["passing ci"]}
+{"question":"On which days are production deployments scheduled?","expected_sources":["engineering_runbook.md"],"expected_keywords":["tuesday through thursday"]}
+{"question":"How long should the release owner watch the rollout?","expected_sources":["engineering_runbook.md"],"expected_keywords":["30 minutes"]}
+{"question":"What is the allowed deployment window?","expected_sources":["engineering_runbook.md"],"expected_keywords":["10:00 to 15:00 pacific"]}
+{"question":"When should a production rollout be rolled back?","expected_sources":["engineering_runbook.md"],"expected_keywords":["error rate doubles"]}
+{"question":"How should an application release be rolled back?","expected_sources":["engineering_runbook.md"],"expected_keywords":["last healthy release"]}
+{"question":"Can engineers patch production directly during rollback?","expected_sources":["engineering_runbook.md"],"expected_keywords":["do not patch production"]}
+{"question":"What should be verified after rollback?","expected_sources":["engineering_runbook.md"],"expected_keywords":["smoke test"]}
+{"question":"What should go in the change record after rollback?","expected_sources":["engineering_runbook.md"],"expected_keywords":["release identifier"]}
+{"question":"How quickly must the on-call engineer acknowledge a page?","expected_sources":["engineering_runbook.md"],"expected_keywords":["10 minutes"]}
+{"question":"What counts as a Severity 1 incident?","expected_sources":["engineering_runbook.md"],"expected_keywords":["broad outage"]}
+{"question":"What is a Severity 2 incident?","expected_sources":["engineering_runbook.md"],"expected_keywords":["workaround"]}
+{"question":"How often are Severity 1 status updates sent?","expected_sources":["engineering_runbook.md"],"expected_keywords":["every 30 minutes"]}
+{"question":"Who assigns incident response roles?","expected_sources":["engineering_runbook.md"],"expected_keywords":["incident commander"]}
+{"question":"How often does the database backup job run?","expected_sources":["engineering_runbook.md"],"expected_keywords":["every six hours"]}
+{"question":"How many days of daily recovery points are kept?","expected_sources":["engineering_runbook.md"],"expected_keywords":["35 days"]}
+{"question":"What are the recovery point and recovery time objectives?","expected_sources":["engineering_runbook.md"],"expected_keywords":["six hours"]}
+{"question":"How often does the data team run a restore drill?","expected_sources":["engineering_runbook.md"],"expected_keywords":["each quarter"]}
+{"question":"When should the data platform on-call be paged?","expected_sources":["engineering_runbook.md"],"expected_keywords":["missed twice"]}
+{"question":"Which metrics are on the service health dashboard?","expected_sources":["engineering_runbook.md"],"expected_keywords":["request success rate"]}
+{"question":"What success rate triggers an on-call page?","expected_sources":["engineering_runbook.md"],"expected_keywords":["below 99 percent"]}
+{"question":"When does high p95 latency trigger a page?","expected_sources":["engineering_runbook.md"],"expected_keywords":["800 milliseconds"]}
+{"question":"When does queue depth create a warning ticket?","expected_sources":["engineering_runbook.md"],"expected_keywords":["500 jobs"]}
+{"question":"When can a service health alert be resolved?","expected_sources":["engineering_runbook.md"],"expected_keywords":["healthy for 10 minutes"]}
+{"question":"What is the capital city of Greenland?","expected_sources":[],"expected_keywords":[],"should_abstain":true}
+{"question":"Who won the 2022 football championship?","expected_sources":[],"expected_keywords":[],"should_abstain":true}
+{"question":"What color is the office building's front door?","expected_sources":[],"expected_keywords":[],"should_abstain":true}
+{"question":"What is the recipe for vegetable soup?","expected_sources":[],"expected_keywords":[],"should_abstain":true}
+{"question":"Which mountain is the tallest in Peru?","expected_sources":[],"expected_keywords":[],"should_abstain":true}

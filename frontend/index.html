@@ -1,1 +1,74 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Internal Docs RAG</title><link rel="stylesheet" href="/style.css"></head><body><main><h1>Internal Docs RAG</h1><p class="sub">Hybrid retrieval with citations and confidence.</p><section class="card"><h2>Ingest documents</h2><input id="files" type="file" multiple accept=".pdf,.txt,.md,.html,.docx"><select id="strategy"><option>recursive</option><option>fixed</option><option>semantic</option></select><button onclick="ingest()">Index</button><pre id="ingestResult"></pre></section><section class="card"><h2>Ask a question</h2><textarea id="question" placeholder="Ask about your internal documents..."></textarea><button onclick="ask()">Ask</button><div id="answer"></div></section><section class="card"><h2>Indexed documents</h2><button onclick="loadDocs()">Refresh</button><pre id="docs"></pre></section></main><script src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1118">
+  <title>Northstar · Internal knowledge</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style-overrides.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Northstar home">
+        <span class="brand-mark">N</span><span>northstar<span class="brand-dot">.</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#ask"><span class="nav-icon">⌕</span> Ask documents</a>
+      <a class="nav-item" href="#library"><span class="nav-icon">▤</span> Document library</a>
+      <a class="nav-item" href="#ingest"><span class="nav-icon">＋</span> Add documents</a>
+      <div class="sidebar-bottom">
+        <div class="service-status"><span class="status-pulse"></span><span id="serviceText">Checking service</span></div>
+        <span class="side-caption">Private knowledge, clear answers.</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> Internal knowledge</div>
+        <div class="top-actions">
+          <button class="quiet-button" id="refreshButton" type="button" title="Refresh status and documents">↻ <span>Refresh</span></button>
+          <span class="avatar">AP</span>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div class="eyebrow"><span class="eyebrow-line"></span> INTERNAL KNOWLEDGE ASSISTANT</div>
+        <h1>Find the answer.<br><em>Know where it came from.</em></h1>
+        <p class="welcome-copy">Search across your internal documents with grounded answers and source citations.</p>
+      </section>
+
+      <section class="auth-strip" aria-label="API access">
+        <div class="auth-copy"><span class="lock-icon">⌑</span><div><strong>Secure workspace</strong><span>Your access token stays in this browser session.</span></div></div>
+        <div class="auth-control"><input id="accessToken" type="password" autocomplete="off" placeholder="Paste access token" aria-label="Access token"><button class="secondary-button" id="saveToken" type="button">Connect</button><button class="text-button" id="clearToken" type="button">Clear</button></div>
+      </section>
+
+      <section class="ask-panel" id="ask">
+        <div class="section-heading"><div><div class="eyebrow">ASK YOUR DOCUMENTS</div><h2>What do you need to know?</h2></div><span class="model-chip" id="modelChip"><i></i> Connecting</span></div>
+        <div class="question-box"><textarea id="question" maxlength="2000" placeholder="Ask a question about your policies, product docs, or team knowledge…" aria-label="Question"></textarea><div class="question-footer"><span class="hint">Answers are grounded in indexed sources.</span><button class="ask-button" id="askButton" type="button"><span>Ask question</span><span class="arrow">↗</span></button></div></div>
+        <div id="answerPanel" class="answer-panel" hidden></div>
+      </section>
+
+      <div class="lower-grid">
+        <section class="card ingest-card" id="ingest">
+          <div class="section-heading compact"><div><div class="eyebrow">BUILD YOUR KNOWLEDGE BASE</div><h2>Add documents</h2></div><span class="step-number">01</span></div>
+          <p class="card-copy">Upload reference material so answers can cite the exact source.</p>
+          <label class="drop-zone" for="files" id="dropZone"><span class="upload-icon">↑</span><strong>Drop files here or <u>browse</u></strong><span>PDF, DOCX, Markdown, TXT, HTML · max 10 MB each</span><input id="files" type="file" multiple accept=".pdf,.txt,.md,.html,.htm,.docx"></label>
+          <div class="ingest-controls"><label for="strategy">Chunking strategy</label><select id="strategy"><option value="recursive">Recursive · balanced</option><option value="fixed">Fixed · consistent size</option><option value="semantic">Semantic · topic aware</option></select><button class="primary-button" id="ingestButton" type="button" disabled>Index documents <span>→</span></button></div>
+          <div id="ingestResult" class="notice" hidden></div>
+        </section>
+
+        <section class="card library-card" id="library">
+          <div class="section-heading compact"><div><div class="eyebrow">INDEXED SOURCES</div><h2>Document library</h2></div><span class="count-pill" id="chunkCount">— chunks</span></div>
+          <p class="card-copy">Your searchable source material.</p>
+          <div id="docs" class="document-list"><div class="skeleton"></div><div class="skeleton short"></div></div>
+          <div id="emptyLibrary" class="empty-library" hidden><span>▤</span><strong>Your library is ready</strong><small>Upload documents to make them searchable.</small></div>
+        </section>
+      </div>
+      <footer><span>Northstar RAG</span><span>Hybrid retrieval · source grounded</span></footer>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -17,14 +18,14 @@ class Settings(BaseSettings):
     semantic_weight: float = 0.7
     sparse_weight: float = 0.3
     rrf_k: int = 60
-    dedup_threshold: float = 0.95
-    reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
-    max_upload_mb: int = 25
-
-    @property
-    def chroma_dir(self) -> Path:
-        return self.data_dir / "chroma"
-
+    max_upload_mb: int = 10
+    max_total_upload_mb: int = 30
+    max_upload_files: int = 10
+    auth_required: bool = False
+    access_token: str = ""
+    relevance_threshold: float = 0.16
+    max_index_chunks: int = 1000
 
 settings = Settings()
-settings.data_dir.mkdir(parents=True, exist_ok=True)
+if os.getenv("CLOUDFLARE_WORKER") != "1":
+    settings.data_dir.mkdir(parents=True, exist_ok=True)
