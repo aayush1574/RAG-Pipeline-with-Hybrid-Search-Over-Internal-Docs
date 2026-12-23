@@ -26,7 +26,7 @@ def client():
     try:
         from openai import OpenAI
     except ImportError as exc:
-        raise RuntimeError("Install requirements.txt before starting the API") from exc
+        raise RuntimeError('Install the local extra with `pip install -e ".[local]"` before using OpenAI') from exc
     if not settings.openai_api_key:
         raise RuntimeError("OPENAI_API_KEY is not configured")
     return OpenAI(api_key=settings.openai_api_key, base_url=settings.openai_base_url)
@@ -101,10 +101,10 @@ async def worker_embed(ai, texts: list[str]) -> list[list[float]]:
 
 
 async def worker_complete(ai, system: str, user: str) -> str:
-    result = await ai.run("@cf/meta/llama-3.1-8b-instruct", _worker_js({
+    result = await ai.run("@cf/zai-org/glm-4.7-flash", _worker_js({
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "temperature": 0,
-        "max_tokens": 900,
+        "max_completion_tokens": 900,
     }))
     result = _worker_py(result)
     if isinstance(result, dict):

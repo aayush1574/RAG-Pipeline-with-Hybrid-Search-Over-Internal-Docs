@@ -7,7 +7,11 @@ from app.retrieval import HybridRetriever
 
 
 class FakeAI:
+    def __init__(self):
+        self.models = []
+
     async def run(self, model, payload):
+        self.models.append(model)
         if model == "@cf/baai/bge-base-en-v1.5":
             texts = payload["text"]
             if isinstance(texts, str):
@@ -38,3 +42,4 @@ def test_workers_ai_embedding_shape_and_answer_verification():
     assert answer["retrieval_trace"]["reranker_active"] is True
     assert answer["retrieval_trace"]["citation_verifier_active"] is True
     assert answer["citations"][0]["supported"] is True
+    assert "@cf/zai-org/glm-4.7-flash" in ai.models

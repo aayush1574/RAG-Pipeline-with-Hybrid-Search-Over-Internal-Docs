@@ -234,8 +234,16 @@ async def ask(request: Request, body: AskRequest):
                                                 body.semantic_weight, body.sparse_weight)
         return answer_question(current, body.question, body.top_k, body.semantic_weight, body.sparse_weight)
     except RuntimeError as exc:
+        cause = exc.__cause__
+        status = getattr(cause, "status", getattr(cause, "status_code", None)) if cause else None
+        code = getattr(cause, "code", None) if cause else None
+        print(f"RAG model pipeline failed: {str(exc)}; provider_status={status}; provider_code={code}")
         raise HTTPException(503, str(exc)) from exc
     except Exception as exc:
+        cause = exc.__cause__
+        status = getattr(cause, "status", getattr(cause, "status_code", None)) if cause else None
+        code = getattr(cause, "code", None) if cause else None
+        print(f"RAG request failed: {type(exc).__name__}; provider_status={status}; provider_code={code}")
         raise HTTPException(502, "The model provider could not complete this question") from exc
 
 

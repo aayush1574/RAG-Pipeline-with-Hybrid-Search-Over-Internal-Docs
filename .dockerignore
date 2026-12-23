@@ -1,0 +1,13 @@
+.git
+.github
+.venv/
+.venv-workers/
+python_modules/
+.wrangler/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*
+data/index.json
+data/uploads/

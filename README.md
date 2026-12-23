@@ -7,7 +7,7 @@ A private-document question answering app with hybrid dense and BM25 retrieval, 
 - Ingests PDF, DOCX, Markdown, text, and HTML files.
 - Supports fixed, recursive, and heading-aware chunking.
 - Uses dense vectors and BM25 keyword search, then combines both ranked lists with weighted reciprocal-rank fusion.
-- Uses Cloudflare Workers AI BGE embeddings, Llama generation, and BGE cross-encoder reranking on Workers.
+- Uses Cloudflare Workers AI BGE embeddings, GLM-4.7 Flash generation, and BGE cross-encoder reranking on Workers.
 - Rewrites queries, retries with the original question when the rewrite performs poorly, and includes retrieval diagnostics.
 - Verifies each cited answer sentence against its cited passage with a Workers AI judge. Unsupported sentences are removed; if no cited claim is supported, the app abstains. Local mode uses an explicit lexical evidence fallback.
 - Replaces an existing source when a file with the same name is uploaded again and keeps identical text from separate files so citation provenance is preserved.
@@ -16,11 +16,9 @@ A private-document question answering app with hybrid dense and BM25 retrieval, 
 ## Run locally
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -e ".[test,local]"
 Copy-Item .env.example .env
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload
 ```
 
 Open `http://localhost:8000`. Local mode uses a deterministic lightweight embedding fallback and extractive answers without an API key. Set `OPENAI_API_KEY` in `.env` to use an OpenAI-compatible embedding and generation provider locally. The local index is saved to `data/index.json`.
@@ -31,9 +29,12 @@ The Worker uses the existing `RAG_INDEX` KV binding and a Workers AI binding nam
 
 The Cloudflare API is locked by default. Before deployment, set a strong token as a Worker secret:
 
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and sync the locked dependencies. Pywrangler vendors the Python packages declared in `pyproject.toml`; plain Wrangler deploys do not.
+
 ```powershell
 npx wrangler secret put RAG_ACCESS_TOKEN
-npx wrangler deploy
+uv sync --locked
+uv run pywrangler deploy
 ```
 
 Enter the token in the workspace header. The browser keeps it in `sessionStorage` for the current tab session. Rotate it with `wrangler secret put RAG_ACCESS_TOKEN` if it is exposed.
@@ -63,12 +64,12 @@ python scripts/evaluate_demo.py
 ## Verify
 
 ```powershell
-python -m pytest -q
+uv run --extra test --extra local pytest -q
 node --check frontend\app.js
-npx wrangler deploy --dry-run --outdir .wrangler\build
+uv run pywrangler deploy --dry-run --outdir .wrangler\build
 ```
 
-The unit/API suite runs without model credentials. The Wrangler dry run checks Worker bundling and declared bindings; live Workers AI inference and the remote KV migration require an authenticated Cloudflare deployment.
+The unit/API suite runs without model credentials. The Pywrangler dry run vendors the declared Python dependencies and checks Worker bundling and bindings; live Workers AI inference and the remote KV migration require an authenticated Cloudflare deployment.
 
 ## Docker
 
